@@ -1,76 +1,74 @@
-# Single-Cell RNA-seq Analysis with Scanpy and Seurat
+# Single-Cell RNA-seq Analysis in Python and R
 
-Coursework workflows for single-cell RNA-seq analysis in Python and R. The repository is organized to keep the PBMC3K workflows in Scanpy and Seurat separate, with the IFNB practical maintained as a distinct R analysis.
+Two Master's-level coursework analyses of public PBMC3K single-cell RNA-seq data: a Scanpy workflow in Python and a separate Seurat workflow in R. The analyses are presented side by side for comparison of methods; they are not claimed to be an exact replication of one another. A distinct IFNB R practical is not included in this repository.
 
-## Project scope
+## Scientific objective
 
-The Python notebook analyses the PBMC3K peripheral-blood mononuclear-cell dataset and explores whether quality control, dimensionality reduction, clustering and marker analysis recover interpretable cell populations. The R coursework contains a PBMC3K Seurat practical and a separate IFNB practical. These datasets and analyses are not interchangeable, and this repository does not treat the R and Python workflows as an exact replication.
-
-This is an academic coursework portfolio project, not a claim of independent biological discovery.
+Explore quality control, normalization, dimensionality reduction, graph-based clustering, visualization and marker-based interpretation of PBMC3K peripheral blood mononuclear cells.
 
 ## Workflows
 
-### Python — Scanpy / PBMC3K
+| Workflow | Methods | Entry point |
+|---|---|---|
+| Python / Scanpy | QC, normalization, highly variable genes, PCA, neighborhood graph, Leiden clustering, UMAP, Wilcoxon marker ranking, reference-label comparison and exploratory clustering evaluation | [`python/notebooks/pbmc3k_analysis.ipynb`](python/notebooks/pbmc3k_analysis.ipynb) |
+| R / Seurat | QC, LogNormalize, variable-feature selection, scaling, PCA, graph construction, clustering and UMAP | [`r/scripts/pbmc3k_analysis.R`](r/scripts/pbmc3k_analysis.R) |
 
-The notebook implements quality control, normalization, highly variable gene selection, PCA, neighbour graph construction, Leiden clustering, UMAP visualization, Wilcoxon marker testing and comparison with reference labels. It also explores silhouette scores and neighbourhood purity.
+## Data
 
-### R — Seurat / PBMC3K
+No raw or processed dataset objects are committed. The Python loader retrieves PBMC3K through Scanpy; the R workflow retrieves it through SeuratData. See the [Python data notes](python/data/README.md) and [R data notes](r/data/README.md) for sources.
 
-The PBMC3K practical covers quality control, normalization, variable-feature selection, PCA, clustering and UMAP. The final reproducible entry point and package versions remain to be prepared.
+## Installation and use
 
-### R — IFNB practical
+The Python and R environments are independent. Install and run each workflow from its own directory.
 
-The IFNB exercise is kept separate from PBMC3K. Its exact analysis steps, authorship and conclusions need review before any result is highlighted.
+### Python
 
-## Results currently supported by the Python notebook
+Requirements: Python 3.13 and `uv`.
 
-- The notebook starts with 2,700 cells and 32,738 genes.
-- After the recorded QC and filtering steps, 2,638 cells remain; the gene-detection filter retains 13,714 genes.
-- The analysis selects 2,000 highly variable genes.
-- The reference-label comparison reports no cells without an annotation.
-
-These are dataset and notebook outputs, not performance or biological-impact claims. The R analyses have saved figures, but this draft does not state numerical R results because a consolidated result table has not been verified.
-
-## Methods and tools
-
-- **Python:** Scanpy, AnnData, NumPy, pandas, SciPy, scikit-learn, igraph, leidenalg, matplotlib and seaborn.
-- **R:** Seurat, SeuratData, ggplot2, patchwork and dplyr are present in the coursework scripts. Package installation in a setup script is not treated as proof that every listed package was used in the final analysis.
-- **Analysis:** cell-level quality control, normalization, variable-gene selection, PCA, graph-based clustering, UMAP, marker testing and reference-label comparison.
-
-## Proposed repository layout
-
-```text
-.
-├── README.md
-├── python/
-│   └── pbmc3k/
-├── r/
-│   ├── pbmc3k/
-│   └── ifnb/
-├── figures/
-├── docs/
-│   ├── data-provenance.md
-│   └── methods-and-attribution.md
-└── tests/
+```bash
+cd python
+bash scripts/setup.sh
+bash scripts/download_data.sh
+bash scripts/run.sh
 ```
 
-This layout is proposed; it does not describe a completed reorganization of the academic source files.
+### R
 
-## Reproducibility plan
+Requirements: R 4.3 or newer and `Rscript`.
 
-- Record the exact PBMC3K and IFNB data sources, versions and terms of use; do not redistribute source data unless permitted.
-- Keep Python and R environments independent and pin tested package versions (`uv.lock` and `renv.lock`, respectively).
-- Document random seeds and analysis parameters.
-- Add small tests for QC helpers and input metadata, plus smoke checks for the analysis entry points.
-- Regenerate only selected figures from a clean environment and document which outputs are expected.
+```bash
+cd r
+bash scripts/setup.sh
+bash scripts/download_data.sh
+bash scripts/run.sh
+```
 
-## Attribution and permissions to confirm
+## Selected figures
 
-- Confirm which notebook and R practical components are original work versus instructor-provided or group material.
-- Add exact citations for the public PBMC3K and IFNB data and record applicable reuse terms.
-- Confirm whether teaching scaffolding, rendered reports and figures may be redistributed.
-- Add a license only after confirming the right to license all included original code and materials.
+### Scanpy
 
-## Portfolio status
+![PBMC3K quality-control distributions](python/results/figures/01_qc_violin.png)
 
-Academic coursework is complete. Public-release preparation is pending contribution review, documentation, environment pinning and dataset/teaching-material rights checks.
+![Scanpy UMAP cell-type annotation](python/results/figures/20_umap_annotation.png)
+
+![Scanpy marker-gene dot plot](python/results/figures/19_dotplot_marqueurs.png)
+
+### Seurat
+
+![Seurat PBMC3K quality control](r/results/figures/pbmc3k_qc.png)
+
+![Seurat PBMC3K UMAP clusters](r/results/figures/pbmc3k_umap_clusters.png)
+
+## Recorded results and limitations
+
+The saved Scanpy notebook outputs report 2,700 input cells, 2,638 cells after quality-control filtering and 2,000 highly variable genes. These are retained outputs from the original coursework run; they were not recomputed in this repository copy. Cluster labels are exploratory and do not constitute independent biological validation. The Seurat figures are saved outputs from the coursework analysis and have not been regenerated by the included script.
+
+The two tools have distinct defaults, parameters and results. The repository does not present them as a benchmark or claim that their cluster assignments are identical. Package versions for the R workflow are not pinned.
+
+## Academic context and contribution
+
+This is Master's-level academic coursework. The analysis code is my own work; course handouts and rendered teaching materials are excluded. It is not professional experience or a claim of independent biological discovery.
+
+## Reproducibility status
+
+Python dependencies are pinned in `python/uv.lock`. R packages are installed by `r/scripts/install_packages.R` and are not pinned with `renv`. The candidate confirms the original installations and smoke tests succeeded. The workflows were not re-executed in this staging copy; saved notebook outputs and figures are retained as generated in the original analyses.

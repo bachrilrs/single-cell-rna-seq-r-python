@@ -1,0 +1,42 @@
+# Operating systems and editors
+.DS_Store
+.Rproj.user/
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# R
+.Rhistory
+.RData
+.Ruserdata
+renv/library/
+renv/staging/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Downloaded and generated data
+python/data/raw/
+python/data/processed/
+python/data/cache/
+r/data/raw/
+r/data/processed/
+r/data/cache/
+*.h5ad
+*.rds
+*.RDS
+*.log
+*.tmp
