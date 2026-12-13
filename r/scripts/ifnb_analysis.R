@@ -1,6 +1,5 @@
 # IFNB-stimulated PBMC single-cell RNA-seq analysis
-# Master's-level Bioinformatics coursework. The script retains the selected
-# analysis workflow and excludes course prompts and handout text.
+# Master's-level Bioinformatics coursework using the IFNB-stimulated PBMC dataset.
 # Run from the repository's r/ directory after scripts/download_data.sh.
 
 set.seed(42)
