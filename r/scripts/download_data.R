@@ -1,10 +1,15 @@
-dir.create("data/cache", recursive = TRUE, showWarnings = FALSE)
 if (!requireNamespace("SeuratData", quietly = TRUE)) {
   stop("SeuratData is missing; run bash scripts/setup.sh first.")
 }
-if (!"pbmc3k" %in% SeuratData::InstalledData()$Dataset) {
-  SeuratData::InstallData("pbmc3k")
+datasets <- c("pbmc3k", "ifnb")
+installed <- SeuratData::InstalledData()$Dataset
+for (dataset in datasets) {
+  if (!dataset %in% installed) {
+    message("Downloading SeuratData dataset: ", dataset)
+    SeuratData::InstallData(dataset)
+  } else {
+    message("Dataset already installed: ", dataset)
+  }
 }
-pbmc <- SeuratData::LoadData("pbmc3k")
-saveRDS(pbmc, "data/cache/pbmc3k.rds")
-cat("PBMC3K cached at data/cache/pbmc3k.rds\n")
+invisible(lapply(datasets, SeuratData::LoadData))
+message("PBMC3K and IFNB datasets are installed and loadable.")

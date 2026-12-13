@@ -35,6 +35,7 @@ python/data/cache/
 r/data/raw/
 r/data/processed/
 r/data/cache/
+r/course_data/
 *.h5ad
 *.rds
 *.RDS
